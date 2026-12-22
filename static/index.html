@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CredSight – Loan default check</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">CredSight</a>
+    <div class="samples">
+      <button type="button" data-sample="safe">Fill a safer applicant</button>
+      <button type="button" data-sample="risky">Fill a riskier applicant</button>
+    </div>
+  </header>
+
+  <main>
+    <form id="form">
+      <h1>Will this loan be repaid?</h1>
+      <p class="lead">Enter the application and see the estimated chance of default.</p>
+
+      <fieldset>
+        <legend>Applicant</legend>
+        <label>Age<input name="person_age" type="number" min="18" max="100" required></label>
+        <label>Yearly income<input name="person_income" type="number" min="1" step="any" required></label>
+        <label>Years employed<input name="person_emp_length" type="number" min="0" max="60" step="any" required></label>
+        <label>Home
+          <select name="person_home_ownership">
+            <option value="RENT">Renting</option><option value="MORTGAGE">Mortgage</option>
+            <option value="OWN">Owns home</option><option value="OTHER">Other</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Loan</legend>
+        <label>Amount<input name="loan_amnt" type="number" min="1" step="any" required></label>
+        <label>Interest rate (%)<input name="loan_int_rate" type="number" min="0" max="40" step="0.01" required></label>
+        <label>Purpose
+          <select name="loan_intent">
+            <option value="PERSONAL">Personal</option><option value="EDUCATION">Education</option>
+            <option value="MEDICAL">Medical</option><option value="VENTURE">Business venture</option>
+            <option value="HOMEIMPROVEMENT">Home improvement</option><option value="DEBTCONSOLIDATION">Debt consolidation</option>
+          </select>
+        </label>
+        <label>Grade
+          <select name="loan_grade">
+            <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+          </select>
+        </label>
+        <p class="ratio">Loan is <strong id="ratio">–</strong> of yearly income</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Credit history</legend>
+        <label>Years of history<input name="cb_person_cred_hist_length" type="number" min="0" max="60" required></label>
+        <label>Defaulted before?
+          <select name="cb_person_default_on_file"><option value="N">No</option><option value="Y">Yes</option></select>
+        </label>
+      </fieldset>
+
+      <button class="go" id="go">Check risk</button>
+    </form>
+
+    <aside id="slip" aria-live="polite">
+      <h2>Decision slip</h2>
+      <p class="score"><span id="score">–</span><small>% chance of default</small></p>
+      <div class="ruler">
+        <div class="track"><div id="fill"></div></div>
+        <div id="cut" hidden><span></span></div>
+        <div class="ends"><span>0</span><span>100</span></div>
+      </div>
+      <div id="stamp"></div>
+      <p id="note">Fill in the form, then select Check risk.</p>
+    </aside>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
