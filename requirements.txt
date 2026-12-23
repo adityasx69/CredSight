@@ -6,3 +6,6 @@ numpy==2.5.5
 joblib
 scikit-learn==1.6.1
 xgboost-cpu==3.5.0
+shap>=0.50
+scipy
+python-multipart
