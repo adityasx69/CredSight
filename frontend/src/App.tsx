@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, NavLink, Navigate, Route, Routes, Link } from "react-router-dom";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Sun, Moon } from "lucide-react";
@@ -6,8 +7,13 @@ import { ThemeProvider, useTheme } from "@/hooks/useTheme";
 import { CredSightLogo } from "@/components/ui/CredSightLogo";
 import { AssessPage } from "@/sections/AssessSection";
 import { SensitivityPage } from "@/sections/SensitivitySection";
-import { EvaluationPage } from "@/sections/EvaluationSection";
-import { InsightsPage } from "@/sections/DataShapSection";
+
+const EvaluationPage = lazy(() =>
+  import("@/sections/EvaluationSection").then(({ EvaluationPage }) => ({ default: EvaluationPage }))
+);
+const InsightsPage = lazy(() =>
+  import("@/sections/DataShapSection").then(({ InsightsPage }) => ({ default: InsightsPage }))
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -110,13 +116,15 @@ function Shell() {
 
 
       <main className="mx-auto w-full max-w-[1480px] flex-1 px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
-        <Routes>
-          <Route path="/" element={<AssessPage />} />
-          <Route path="/sensitivity" element={<SensitivityPage />} />
-          <Route path="/evaluation" element={<EvaluationPage />} />
-          <Route path="/insights" element={<InsightsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<p role="status" className="text-sm text-[var(--muted)]">Loading analytics…</p>}>
+          <Routes>
+            <Route path="/" element={<AssessPage />} />
+            <Route path="/sensitivity" element={<SensitivityPage />} />
+            <Route path="/evaluation" element={<EvaluationPage />} />
+            <Route path="/insights" element={<InsightsPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </main>
 
       <footer className="mt-auto border-t border-[var(--border)] bg-[var(--surface)]/60">
