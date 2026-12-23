@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, NavLink, Navigate, Route, Routes, Link } from "react-router-dom";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Sun, Moon } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 import { api } from "@/services/api";
 import { ThemeProvider, useTheme } from "@/hooks/useTheme";
 import { CredSightLogo } from "@/components/ui/CredSightLogo";
@@ -165,6 +166,7 @@ export function App() {
           <Shell />
         </BrowserRouter>
       </ThemeProvider>
+      <Analytics />
     </QueryClientProvider>
   );
 }
