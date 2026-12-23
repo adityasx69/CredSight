@@ -13,7 +13,7 @@ const ratio = () => {
 };
 const showRatio = () => { $("ratio").textContent = ratio() ? Math.round(ratio() * 100) + "%" : "–"; };
 
-let version = 0; // bumps on every edit, so stale replies are ignored
+let version = 0;
 function reset(message = "Fill in the form, then select Check risk.") {
   version++;
   slip.className = "";

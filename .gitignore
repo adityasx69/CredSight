@@ -24,3 +24,5 @@ ENV/
 *.env
 !.env.example
 !.env.template
+frontend/node_modules/
+frontend/dist/
