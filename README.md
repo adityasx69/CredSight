@@ -4,7 +4,7 @@
 
 **Explainable credit default prediction with a calibrated XGBoost ensemble.**
 
-[**credsight.tech**](https://credsight.tech) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Performance](#model-performance) &nbsp;·&nbsp; [Getting started](#getting-started) &nbsp;·&nbsp; [API](#api-reference)
+[**credsight-ai.vercel.app**](https://credsight-ai.vercel.app/) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Performance](#model-performance) &nbsp;·&nbsp; [Getting started](#getting-started) &nbsp;·&nbsp; [API](#api-reference)
 
 ![Python](https://img.shields.io/badge/Python-3.13-1f2937?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-1f2937?style=flat-square&logo=fastapi&logoColor=white)
@@ -153,7 +153,7 @@ git clone https://github.com/adityasx69/CredSight.git
 cd CredSight
 
 python3.13 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
+source .venv/bin/activate
 pip install -r requirements.txt
 
 npm --prefix frontend ci
@@ -163,9 +163,6 @@ uvicorn main:app --port 8000
 ```
 
 Open `http://127.0.0.1:8000`.
-
-> [!IMPORTANT]
-> Load only trusted `.pkl` files, and keep `scikit-learn==1.6.1` for model compatibility.
 
 <br>
 
