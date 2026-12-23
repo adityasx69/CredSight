@@ -29,7 +29,13 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;color:#6d675c;font-size:13px;gap:10px;">
+        <span style="width:16px;height:16px;border:2px solid #e2ddd2;border-top-color:#171614;border-radius:9999px;display:inline-block;animation:cs-spin 0.7s linear infinite;"></span>
+        <span>Loading CredSight…</span>
+      </div>
+      <style>@keyframes cs-spin{to{transform:rotate(360deg)}}</style>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- 100% privacy-first analytics -->
     <script async data-hostname="credsight-ai.vercel.app" src="https://scripts.simpleanalyticscdn.com/latest.js"></script>

@@ -39,7 +39,7 @@ from backend.shap_service import _format_feature_value, shap_service
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    model_service.load()
+    # Load the 7 MB XGBoost ensemble lazily so cold-start requests to / and cached JSON endpoints respond immediately.
     yield
     model_service.clear()
     analytics_service.clear_cache()
@@ -81,6 +81,7 @@ def _application_dict(app_data: LoanApplication) -> tuple[dict[str, Any], float]
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
+    model_service._ensure_loaded()
     return {
         "status": "ok" if model_service.loaded else "loading",
         "model_loaded": model_service.loaded,

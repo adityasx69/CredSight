@@ -80,7 +80,7 @@ class CreditRiskModelService:
 
     def _ensure_loaded(self) -> None:
         if not self.loaded or self.model is None:
-            raise RuntimeError("Model artifact is not loaded.")
+            self.load()
 
     def to_dataframe(self, records: list[dict[str, Any]]) -> pd.DataFrame:
         return pd.DataFrame(records)[ALL_FEATURES]
