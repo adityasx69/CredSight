@@ -35,7 +35,7 @@ export function PlotlyChart({ data, layout, config, className, style }: PlotlyCh
     const resizeObserver = new ResizeObserver(() => {
       if (!el.isConnected || !el.clientWidth || !el.clientHeight) return;
       // Navigation can detach the chart while Plotly debounces a resize.
-      void Plotly.Plots.resize(el).catch((error: unknown) => {
+      void Promise.resolve(Plotly.Plots.resize(el)).catch((error: unknown) => {
         if (el.isConnected && el.clientWidth && el.clientHeight) console.error(error);
       });
     });
