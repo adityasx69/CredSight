@@ -1,5 +1,6 @@
 [tool.vercel.scripts]
-build = "npm ci --prefix frontend && npm run build --prefix frontend"
+# Vercel injects a pnpm cache option that npm does not recognize.
+build = "unset npm_config_cache_dir && npm ci --prefix frontend && npm run build --prefix frontend"
 
 [project]
 name = "credsight"

@@ -17,7 +17,7 @@ export function PlotlyChart({ data, layout, config, className, style }: PlotlyCh
     if (!el) return;
 
     const mergedConfig: Partial<Plotly.Config> = {
-      responsive: true,
+      responsive: false, // ResizeObserver handles container and window changes.
       displayModeBar: false,
       ...config,
     };
@@ -33,7 +33,11 @@ export function PlotlyChart({ data, layout, config, className, style }: PlotlyCh
     Plotly.react(el, data, mergedLayout, mergedConfig);
 
     const resizeObserver = new ResizeObserver(() => {
-      if (el) Plotly.Plots.resize(el);
+      if (!el.isConnected || !el.clientWidth || !el.clientHeight) return;
+      // Navigation can detach the chart while Plotly debounces a resize.
+      void Plotly.Plots.resize(el).catch((error: unknown) => {
+        if (el.isConnected && el.clientWidth && el.clientHeight) console.error(error);
+      });
     });
     resizeObserver.observe(el);
 
