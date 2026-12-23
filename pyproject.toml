@@ -2,6 +2,9 @@
 # Vercel injects a pnpm cache option that npm does not recognize.
 build = "unset npm_config_cache_dir && npm ci --prefix frontend && npm run build --prefix frontend"
 
+[tool.vercel.fastapi.static]
+cdn = true
+
 [project]
 name = "credsight"
 version = "2.0.0"
