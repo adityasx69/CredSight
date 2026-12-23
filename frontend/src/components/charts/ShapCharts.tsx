@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import {
   BarChart,
   Bar,
@@ -11,9 +11,12 @@ import {
   Cell,
 } from "recharts";
 import { useChartColors } from "@/hooks/useChartColors";
-import { PlotlyChart } from "./PlotlyChart";
 import type { ContributionItem, ProbabilityShap, WaterfallStep } from "@/types/api";
 import { formatSigned } from "@/lib/utils";
+
+const PlotlyChart = lazy(() =>
+  import("./PlotlyChart").then(({ PlotlyChart }) => ({ default: PlotlyChart }))
+);
 
 export function ShapBarChart({
   contributions,
@@ -177,7 +180,11 @@ export function ShapWaterfallChart({
     return { data: [trace], layout: lay };
   }, [steps, palette, unitLabel]);
 
-  return <PlotlyChart data={data} layout={layout} />;
+  return (
+    <Suspense fallback={<p role="status" className="text-sm text-[var(--muted)]">Loading waterfall…</p>}>
+      <PlotlyChart data={data} layout={layout} />
+    </Suspense>
+  );
 }
 
 export function ProbabilityShapChart({ probShap }: { probShap: ProbabilityShap }) {
